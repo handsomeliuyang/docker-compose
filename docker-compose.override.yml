@@ -1,0 +1,27 @@
+services:
+  weblate:
+    image: weblate/weblate:latest
+    environment:
+      WEBLATE_EMAIL_HOST: smtp.example.com
+      WEBLATE_EMAIL_HOST_USER: user
+      WEBLATE_EMAIL_HOST_PASSWORD: pass
+      WEBLATE_SERVER_EMAIL: weblate@example.com
+      WEBLATE_DEFAULT_FROM_EMAIL: weblate@example.com
+      WEBLATE_SITE_DOMAIN: weblate.example.com
+      WEBLATE_ADMIN_PASSWORD: liuyang123
+      WEBLATE_ADMIN_EMAIL: liuyang@58.com
+      # 为了符号58 igit的要求，需要设置git的作者和提交者
+      WEBLATE_GIT_AUTHOR_NAME: "liuyang"
+      WEBLATE_GIT_AUTHOR_EMAIL: "liuyang@58.com"
+      WEBLATE_GIT_COMMITTER_NAME: "liuyang"
+      WEBLATE_GIT_COMMITTER_EMAIL: "liuyang@58.com"
+    ports:
+    - 9080:8080
+    volumes:
+      - ./ok-weblate-data:/app/data:z
+      - ./ok-weblate-ssh:/app/data/ssh:z
+      - ./ok-weblate-config:/data/weblate:z
+volumes:
+  ok-weblate-data:
+  ok-weblate-ssh:
+  ok-weblate-config:

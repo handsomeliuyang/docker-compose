@@ -1,0 +1,30 @@
+groups:
+  reviewers:
+    permissions:
+      - weblate_trans.add_translation
+      - weblate_trans.change_translation
+      - weblate_trans.review_translation
+  translators:
+    permissions:
+      - weblate_trans.add_translation
+      - weblate_trans.change_translation
+      - weblate_trans.review_translation
+  developers:
+    permissions:
+      - weblate_addons.add_component
+      - weblate_addons.change_component
+      - weblate_trans.add_sourcestring
+      - weblate_trans.push_translation
+      - weblate_trans.change_component
+      - weblate_project.manage_project
+users:
+  - username: chenyang
+    email: chenyang@58.com
+    full_name: chenyang
+    groups:
+      - developers
+  - username: zhanglei134
+    email: zhanglei134@58.com
+    full_name: zhanglei134
+    groups:
+      - translators
